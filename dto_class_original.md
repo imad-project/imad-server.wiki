@@ -161,3 +161,34 @@
 
 ### RankingScoreDTO
 >/src/main/java/com/ncookie/imad/domain/ranking/dto/RankingScoreDTO.java
+
+---
+
+## 추천
+
+### TmdbDiscoverTv
+>/src/main/java/com/ncookie/imad/domain/tmdb/dto/TmdbDiscoverTv.java
+
+### TmdbDiscoverTvDetails
+>/src/main/java/com/ncookie/imad/domain/tmdb/dto/TmdbDiscoverTvDetails.java
+
+### TmdbDiscoverMovie
+>/src/main/java/com/ncookie/imad/domain/tmdb/dto/TmdbDiscoverMovie.java
+
+### TmdbDiscoverMovieDetails
+>/src/main/java/com/ncookie/imad/domain/tmdb/dto/TmdbDiscoverMovieDetails.java
+
+### AllRecommendationResponse
+>/src/main/java/com/ncookie/imad/domain/recommend/dto/response/AllRecommendationResponse.java
+
+### GenreRecommendationResponse
+>/src/main/java/com/ncookie/imad/domain/recommend/dto/response/GenreRecommendationResponse.java
+
+### UserActivityRecommendationResponse
+>/src/main/java/com/ncookie/imad/domain/recommend/dto/response/UserActivityRecommendationResponse.java
+
+### ImadRecommendationResponse
+>/src/main/java/com/ncookie/imad/domain/recommend/dto/response/ImadRecommendationResponse.java
+
+### TrendRecommendationResponse
+>/src/main/java/com/ncookie/imad/domain/recommend/dto/response/TrendRecommendationResponse.java

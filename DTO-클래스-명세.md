@@ -141,9 +141,11 @@ import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import com.ncookie.imad.domain.user.entity.AuthProvider;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @AllArgsConstructor
+@NoArgsConstructor
 @Getter
 public class SignUpRequest {
     private String email;
@@ -1714,6 +1716,255 @@ public class RankingScoreDTO {
     private Long rank;
     private Long rankChanged;
     private Long rankingScore;
+}
+```
+
+---
+## 추천
+
+### TmdbDiscoverTv
+```java
+package com.ncookie.imad.domain.tmdb.dto;
+
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class TmdbDiscoverTv {
+    // 페이지 정보
+    private Long page;
+    private Long totalPages;
+    private Long totalResults;
+
+    private List<TmdbDiscoverTvDetails> results;
+
+    // 서비스 활동 기반 추천에서만 사용하는 데이터
+    // 추천 시 Similar API에 요청했던 TMDB ID를 저장함
+    private Long contentsId;
+}
+```
+
+### TmdbDiscoverTvDetails
+```java
+package com.ncookie.imad.domain.tmdb.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Data;
+
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class TmdbDiscoverTvDetails {
+    private Long id;                // TMDB ID
+    private String name;            // 제목
+    private String posterPath;      // 포스터 경로
+}
+```
+
+### TmdbDiscoverMovie
+```java
+package com.ncookie.imad.domain.tmdb.dto;
+
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class TmdbDiscoverMovie {
+    // 페이지 정보
+    private Long page;
+    private Long totalPages;
+    private Long totalResults;
+
+    private List<TmdbDiscoverMovieDetails> results;
+
+    // 서비스 활동 기반 추천에서만 사용하는 데이터
+    // 추천 시 Similar API에 요청했던 TMDB ID를 저장함
+    private Long contentsId;
+}
+```
+
+### TmdbDiscoverMovieDetails
+```java
+package com.ncookie.imad.domain.tmdb.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Data;
+
+
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class TmdbDiscoverMovieDetails {
+    private Long id;                // TMDB ID
+    private String title;           // 제목
+    private String posterPath;      // 포스터 경로
+}
+```
+
+### AllRecommendationResponse
+```java
+package com.ncookie.imad.domain.recommend.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverMovie;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverTv;
+import jdk.jfr.Description;
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@Description("작품 추천 데이터 - 전체")
+public class AllRecommendationResponse {
+    // 선호 장르 기반 추천
+    private TmdbDiscoverTv preferredGenreRecommendationTv;
+    private TmdbDiscoverMovie preferredGenreRecommendationMovie;
+    
+    // 서비스 활동 기반 추천
+    private TmdbDiscoverTv userActivityRecommendationTv;
+    private TmdbDiscoverMovie userActivityRecommendationMovie;
+    private TmdbDiscoverTv userActivityRecommendationTvAnimation;
+    private TmdbDiscoverMovie userActivityRecommendationMovieAnimation;
+
+    // 인기 작품 추천
+    private TmdbDiscoverTv popularRecommendationTv;
+    private TmdbDiscoverMovie popularRecommendationMovie;
+
+    // 상위 평점 작품 추천
+    private TmdbDiscoverTv topRatedRecommendationTv;
+    private TmdbDiscoverMovie topRatedRecommendationMovie;
+
+    // 트렌드 작품 추천
+    private TmdbDiscoverTv trendRecommendationTv;
+    private TmdbDiscoverMovie trendRecommendationMovie;
+}
+
+```
+
+### GenreRecommendationResponse
+```java
+package com.ncookie.imad.domain.recommend.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverMovie;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverTv;
+import jdk.jfr.Description;
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@Description("작품 추천 데이터 - 장르 기반")
+public class GenreRecommendationResponse {
+    // 선호 장르 기반 추천 데이터
+    private TmdbDiscoverTv preferredGenreRecommendationTv;
+    private TmdbDiscoverMovie preferredGenreRecommendationMovie;
+}
+```
+
+### UserActivityRecommendationResponse
+```java
+package com.ncookie.imad.domain.recommend.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverMovie;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverTv;
+import jdk.jfr.Description;
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@Description("작품 추천 데이터 - 서비스 활동 기반 추천")
+public class UserActivityRecommendationResponse {
+    // 유저의 활동 기록이 없으면 추천 데이터가 null일 수 있다.
+    // 이 때에는 관련 메세지를 유저에게 보여주도록 하자
+    private TmdbDiscoverTv userActivityRecommendationTv;
+    private TmdbDiscoverMovie userActivityRecommendationMovie;
+    private TmdbDiscoverTv userActivityRecommendationTvAnimation;
+    private TmdbDiscoverMovie userActivityRecommendationMovieAnimation;
+}
+```
+
+### ImadRecommendationResponse
+```java
+package com.ncookie.imad.domain.recommend.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverMovie;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverTv;
+import jdk.jfr.Description;
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@Description("작품 추천 데이터 - 아이매드 자체 추천")
+public class ImadRecommendationResponse {
+    private TmdbDiscoverTv popularRecommendationTv;
+    private TmdbDiscoverMovie popularRecommendationMovie;
+
+    private TmdbDiscoverTv topRatedRecommendationTv;
+    private TmdbDiscoverMovie topRatedRecommendationMovie;
+}
+```
+
+### TrendRecommendationResponse
+```java
+package com.ncookie.imad.domain.recommend.dto.response;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverMovie;
+import com.ncookie.imad.domain.tmdb.dto.TmdbDiscoverTv;
+import jdk.jfr.Description;
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+@JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+@Description("작품 추천 데이터 - 트렌드 추천")
+public class TrendRecommendationResponse {
+    private TmdbDiscoverTv trendRecommendationTv;
+    private TmdbDiscoverMovie trendRecommendationMovie;
 }
 ```
 
