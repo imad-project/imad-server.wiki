@@ -53,6 +53,7 @@
     - [SignUpRequest](./DTO-클래스-명세#SignUpRequest)
     - [UserUpdateRequest](./DTO-클래스-명세#UserUpdateRequest)
     - [ModifyUserPasswordRequest](./DTO-클래스-명세#ModifyUserPasswordRequest)
+    - [UserModifyProfileImageResponse](./DTO-클래스-명세#UserModifyProfileImageResponse)
     - [UserInfoDuplicationRequest](./DTO-클래스-명세#UserInfoDuplicationRequest)
     - [UserInfoResponse](./DTO-클래스-명세#UserInfoResponse)
     - [UserInfoDuplicationResponse](./DTO-클래스-명세#UserInfoDuplicationResponse)

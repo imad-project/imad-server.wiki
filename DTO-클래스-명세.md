@@ -172,11 +172,33 @@ import java.util.Set;
 public class UserUpdateRequest {
     private Gender gender;
     private int birthYear;
-    private int profileImage;
     private String nickname;
 
     private Set<Long> preferredTvGenres;
     private Set<Long> preferredMovieGenres;
+}
+```
+
+### UserModifyProfileImageResponse
+```java
+package com.ncookie.imad.domain.user.dto.response;
+
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Getter;
+
+@Getter
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class UserModifyProfileImageResponse {
+    private String url;
+
+    public UserModifyProfileImageResponse(String url) {
+        this.url = url;
+    }
+
+    static public UserModifyProfileImageResponse of(String url) {
+        return new UserModifyProfileImageResponse(url);
+    }
 }
 ```
 
@@ -226,6 +248,7 @@ import com.ncookie.imad.domain.user.entity.Role;
 import com.ncookie.imad.domain.user.entity.UserAccount;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Set;
 
@@ -244,7 +267,9 @@ public class UserInfoResponse {
     // 연령대
     private int birthYear;
     private int ageRange;
-    private int profileImage;
+
+    @Setter
+    private String profileImage;
 
     // 유저의 추가정보 입력여부를 구분하기 위한 플래그 변수
     private Role role;
@@ -412,10 +437,12 @@ public class TmdbDetails {
 
     private String overview;                        // 작품 개요
     private String tagline;                         // 작품의 핵심이 되는 포인트나 제목에 대한 부연설명
+
     private String posterPath;                      // 포스터
+    private String backdropPath;                    // 배경 포스터
+
     private String originalLanguage;                // 원어
     private String certification;                   // 영상물 등급
-
     private String status;                          // 제작 중, 개봉함, 방영함 등의 값을 가짐
 
     private Set<Integer> genres;                    // 장르 리스트
@@ -746,11 +773,12 @@ public class ReviewDetailsResponse {
     private Long contentsId;                // 작품 ID
     private String contentsTitle;           // 작품 제목
     private String contentsPosterPath;      // 작품 포스터 이미지 경로
+    private String contentsBackdropPath;    // 작품 배경 포스터 이미지 경로
     
     // 유저 정보
     private Long userId;                    // 유저 id
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;           // 프로필 이미지
 
     // 리뷰 정보
     private String title;                   // 제목
@@ -776,6 +804,7 @@ public class ReviewDetailsResponse {
                 .contentsId(review.getContents().getContentsId())
                 .contentsTitle(review.getContents().getTranslatedTitle())
                 .contentsPosterPath(review.getContents().getPosterPath())
+                .contentsBackdropPath(review.getContents().getBackdropPath())
 
                 .userId(review.getUserAccount().getId())
                 .userNickname(review.getUserAccount().getNickname())
@@ -911,11 +940,12 @@ public class PostingDetailsResponse {
     private Long contentsId;                // 작품 ID
     private String contentsTitle;           // 작품 제목
     private String contentsPosterPath;      // 작품 포스터 이미지 경로
+    private String contentsBackdropPath;            // 작품 배경 포스터 이미지 경로
 
     // 유저 정보
     private Long userId;                    // 유저 id
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;           // 프로필 이미지
 
     // 게시글 정보
     private String title;                   // 제목
@@ -950,6 +980,7 @@ public class PostingDetailsResponse {
                 .contentsId(posting.getContents().getContentsId())
                 .contentsTitle(posting.getContents().getTranslatedTitle())
                 .contentsPosterPath(posting.getContents().getPosterPath())
+                .contentsBackdropPath(posting.getContents().getBackdropPath())
 
                 .userId(posting.getUser().getId())
                 .userNickname(posting.getUser().getNickname())
@@ -1068,7 +1099,7 @@ public class PostingListElement {
     // 유저 정보
     private Long userId;                    // 유저 id
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;           // 프로필 이미지
 
     // 게시글 정보
     private String title;                   // 제목
@@ -1187,7 +1218,7 @@ public class CommentDetailsResponse {
     // 유저 정보
     private Long userId;                    // 유저 ID
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;           // 프로필 이미지
 
     // 댓글 정보
     private Long parentId;                  // 댓글 부모 ID. 이 댓글이 최상위라면 null 값이 들어감
@@ -1449,7 +1480,7 @@ public class ScrapDetails {
     // 유저 정보
     private Long userId;                    // 유저 id
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;           // 프로필 이미지
 
     // 작품 정보
     private Long contentsId;                // 작품 ID
@@ -1542,7 +1573,7 @@ public class ProfileSummaryInfoResponse {
     // 유저 정보
     private Long userId;                    // 유저 id
     private String userNickname;            // 닉네임
-    private int userProfileImage;           // 프로필 이미지
+    private String userProfileImage;        // 프로필 이미지
     
     private int myReviewCnt;                // 내 리뷰 개수
     private int myPostingCnt;               // 내 게시글 개수
@@ -1760,6 +1791,8 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import lombok.Data;
 
+import java.util.List;
+
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
@@ -1767,7 +1800,11 @@ import lombok.Data;
 public class TmdbDiscoverTvDetails {
     private Long id;                // TMDB ID
     private String name;            // 제목
+
+    private List<Long> genreIds;    // 장르
+
     private String posterPath;      // 포스터 경로
+    private String backdropPath;    // 배경 포스터 경로
 }
 ```
 
@@ -1809,6 +1846,8 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import lombok.Data;
 
+import java.util.List;
+
 
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true, allowSetters = true)
@@ -1816,7 +1855,11 @@ import lombok.Data;
 public class TmdbDiscoverMovieDetails {
     private Long id;                // TMDB ID
     private String title;           // 제목
+
+    private List<Long> genreIds;    // 장르
+
     private String posterPath;      // 포스터 경로
+    private String backdropPath;    // 배경 포스터 경로
 }
 ```
 

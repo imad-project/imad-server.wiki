@@ -20,6 +20,9 @@
 ### UserUpdateRequest
 >/src/main/java/com/ncookie/imad/domain/user/dto/request/UserUpdateRequest.java
 
+### UserModifyProfileImageResponse
+>/src/main/java/com/ncookie/imad/domain/user/dto/response/UserModifyProfileImageResponse.java
+
 ### ModifyUserPasswordRequest
 >/src/main/java/com/ncookie/imad/domain/user/dto/request/ModifyUserPasswordRequest.java
 
