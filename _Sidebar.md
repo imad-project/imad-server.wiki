@@ -107,3 +107,5 @@
     - [UserActivityRecommendationResponse](./DTO-클래스-명세#UserActivityRecommendationResponse)
     - [ImadRecommendationResponse](./DTO-클래스-명세#ImadRecommendationResponse)
     - [TrendRecommendationResponse](./DTO-클래스-명세#TrendRecommendationResponse)
+  - [신고](./DTO-클래스-명세#신고)
+    - [ReportRequest](./DTO-클래스-명세#ReportRequest)

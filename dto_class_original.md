@@ -195,3 +195,10 @@
 
 ### TrendRecommendationResponse
 >/src/main/java/com/ncookie/imad/domain/recommend/dto/response/TrendRecommendationResponse.java
+
+---
+
+## 신고
+
+### ReportRequest
+>/src/main/java/com/ncookie/imad/domain/report/dto/request/ReportRequest.java

@@ -796,6 +796,7 @@ public class ReviewDetailsResponse {
     private LocalDateTime modifiedAt;       // 리뷰 수정 날짜
 
     private int likeStatus;                 // 1이면 좋아요, -1이면 싫어요, 0이면 아무 상태도 아님
+    private boolean isReported;             // 요청한 사용자 기준 신고 여부
 
     public static ReviewDetailsResponse toDTO(Review review) {
         return ReviewDetailsResponse.builder()
@@ -1121,6 +1122,9 @@ public class PostingListElement {
     // 스크랩 정보
     private Long scrapId;
     private boolean scrapStatus;
+    
+    // 게시글 신고 여부
+    private boolean isReported;
 
 
     public static PostingListElement toDTO(Posting posting) {
@@ -1224,6 +1228,7 @@ public class CommentDetailsResponse {
     private Long parentId;                  // 댓글 부모 ID. 이 댓글이 최상위라면 null 값이 들어감
     private int childCnt;                   // 답글 개수
     private String content;                 // 댓글 내용
+
     /**
      * 댓글 삭제 여부
      * 해당 필드가 true이면 이 댓글은 삭제된 데이터이므로 content는 null이고 클라이언트에서 삭제되었음이 표시되어야 함
@@ -1239,6 +1244,8 @@ public class CommentDetailsResponse {
 
     private LocalDateTime createdAt;        // 댓글 작성 날짜
     private LocalDateTime modifiedAt;       // 댓글 수정 날짜
+
+    private boolean isReported;             // 댓글 신고 여부
 
 
     public static CommentDetailsResponse toDTO(Comment comment) {
@@ -1493,7 +1500,7 @@ public class ScrapDetails {
     private LocalDateTime createdDate;
 
     public static ScrapDetails toDTO(PostingScrap scrap) {
-        UserAccount userAccount = scrap.getUserAccount();
+        UserAccount userAccount = scrap.getPosting().getUser();
         Contents contents = scrap.getPosting().getContents();
 
         return ScrapDetails.builder()
@@ -1621,8 +1628,31 @@ public class RankingDetailsResponse {
     private Long rankingChanged;
 
 
-    public static RankingDetailsResponse toDTO(RankingBaseEntity rankingBaseEntity) {
+    public static RankingDetailsResponse toDTO(RankingBaseEntity rankingBaseEntity, ContentsType contentsType) {
         Contents contents = rankingBaseEntity.getContents();
+
+        Long ranking = 0L;
+        Long rankingChanged = 0L;
+
+        // 작품 타입에 따라 랭킹 데이터 반환
+        switch (contentsType) {
+            case ALL -> {
+                ranking = rankingBaseEntity.getRanking();
+                rankingChanged = rankingBaseEntity.getRankingChanged();
+            }
+            case TV -> {
+                ranking = rankingBaseEntity.getRankingTv();
+                rankingChanged = rankingBaseEntity.getRankingChangedTv();
+            }
+            case MOVIE -> {
+                ranking = rankingBaseEntity.getRankingMovie();
+                rankingChanged = rankingBaseEntity.getRankingChangedMovie();
+            }
+            case ANIMATION -> {
+                ranking = rankingBaseEntity.getRankingAnimation();
+                rankingChanged = rankingBaseEntity.getRankingChangedAnimation();
+            }
+        }
 
         return RankingDetailsResponse.builder()
                 .contentsId(contents.getContentsId())
@@ -1632,8 +1662,8 @@ public class RankingDetailsResponse {
                 .title(contents.getTranslatedTitle())
                 .posterPath(contents.getPosterPath())
 
-                .ranking(rankingBaseEntity.getRanking())
-                .rankingChanged(rankingBaseEntity.getRankingChanged())
+                .ranking(ranking)
+                .rankingChanged(rankingChanged)
 
                 .build();
     }
@@ -1745,7 +1775,15 @@ public class RankingScoreDTO {
     private ContentsType contentsType;
 
     private Long rank;
+    private Long rankTv;
+    private Long rankMovie;
+    private Long rankAnimation;
+
     private Long rankChanged;
+    private Long rankChangedTv;
+    private Long rankChangedMovie;
+    private Long rankChangedAnimation;
+
     private Long rankingScore;
 }
 ```
@@ -2008,6 +2046,26 @@ import lombok.Data;
 public class TrendRecommendationResponse {
     private TmdbDiscoverTv trendRecommendationTv;
     private TmdbDiscoverMovie trendRecommendationMovie;
+}
+```
+
+---
+## 신고
+
+### ReportRequest
+```java
+package com.ncookie.imad.domain.report.dto.request;
+
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import lombok.Data;
+
+@Data
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+public class ReportRequest {
+    Long reportedId;            // 신고 대상 (유저, 리뷰, 게시글, 댓글 등)
+    String reportTypeString;    // 신고 사유
+    String reportDesc;          // 신고 상세 내용 (신고 사유로 기타를 선택했을 때 사용)
 }
 ```
 
